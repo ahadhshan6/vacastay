@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:#f4f7fb;
+}
+
+.fav-page{
+    width:95%;
+    max-width:1400px;
+    margin:30px auto;
+}
+
+.fav-header{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.fav-header h1{
+    font-size:38px;
+    font-weight:700;
+    color:#1e293b;
+}
+
+.fav-header p{
+    color:#64748b;
+}
+
+.resort-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.resort-card{
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    transition:.35s ease;
+    position:relative;
+}
+
+.resort-card:hover{
+    transform:translateY(-10px) scale(1.02);
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+.resort-card a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.resort-card img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    transition:.4s ease;
+}
+
+.resort-card:hover img{
+    transform:scale(1.05);
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    font-size:24px;
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+.location{
+    color:#64748b;
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+.rating{
+    color:#f59e0b;
+    font-size:17px;
+    font-weight:600;
+    margin-bottom:14px;
+}
+
+.price{
+    display:inline-block;
+    background:#0f172a;
+    color:white;
+    padding:10px 18px;
+    border-radius:30px;
+    font-size:15px;
+    font-weight:600;
+}
+
+.premium-badge{
+    position:absolute;
+    top:15px;
+    right:15px;
+    background:linear-gradient(45deg,#ec4899,#e11d48);
+    color:white;
+    padding:7px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+    z-index:2;
+}
+
+.remove-btn-home{
+    display:block;
+    text-align:center;
+    background:#ef4444;
+    color:white;
+    padding:12px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.remove-btn-home:hover{
+    background:#dc2626;
+}
+
+.empty-box{
+    background:white;
+    padding:60px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.explore-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    background:#0f172a;
+    color:white;
+    border-radius:12px;
+    text-decoration:none;
+}
+
+@media(max-width:768px){
+
+    .fav-header h1{
+        font-size:30px;
+    }
+
+    .resort-list{
+        gap:20px;
+    }
+
+    .resort-card img{
+        height:210px;
+    }
+}
+
+</style>
+
+<div class="fav-page">
+
+    <div class="fav-header">
+
+        <h1>Your Favourite Resorts</h1>
+
+        <p>
+            Luxury stays you saved for your next dream vacation
+        </p>
+
+    </div>
+<div class="resort-list">
+
+    {% for fav in favs %}
+
+    <div class="resort-card">
+
+        <div class="premium-badge">
+            ❤ Favourite
+        </div>
+
+        <a href="{% url 'resort_detail' fav.resort.id %}">
+
+            <img src="{{ fav.resort.image.url }}"
+                 alt="{{ fav.resort.name }}">
+
+            <div class="card-content">
+
+                <h3>{{ fav.resort.name }}</h3>
+
+                <p class="location">
+                    📍 {{ fav.resort.location }}
+                </p>
+
+                <p class="rating">
+                    ⭐ {{ fav.resort.avg_rating }} / 5
+                </p>
+
+                {% if fav.resort.price %}
+                <p class="price">
+                    ₹{{ fav.resort.price }} / night
+                </p>
+                {% endif %}
+
+            </div>
+
+        </a>
+
+        <div style="padding:0 20px 20px;">
+
+            <a href="{% url 'remove_favourite' fav.resort.id %}"
+               class="remove-btn-home"
+               onclick="return confirm('Remove from favourites?')">
+
+                Remove Favourite
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

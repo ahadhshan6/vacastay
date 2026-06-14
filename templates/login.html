@@ -1,0 +1,295 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:linear-gradient(135deg,#06b6d4,#2563eb);
+    min-height:100vh;
+}
+
+.auth-container{
+    width:100%;
+    min-height:90vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:30px;
+}
+
+.auth-card{
+
+    width:100%;
+    max-width:450px;
+
+    background:white;
+
+    border-radius:30px;
+
+    padding:45px 35px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,0.18);
+
+    animation:popup 0.5s ease;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+@keyframes popup{
+
+    from{
+        transform:scale(0.8);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+
+}
+
+.auth-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:250px;
+    height:250px;
+
+    background:rgba(37,99,235,0.08);
+
+    border-radius:50%;
+
+    top:-120px;
+    right:-100px;
+
+}
+
+.logo{
+    text-align:center;
+    font-size:38px;
+    font-weight:bold;
+
+    margin-bottom:10px;
+
+    background:linear-gradient(45deg,#06b6d4,#2563eb);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.auth-title{
+
+    text-align:center;
+
+    font-size:30px;
+
+    color:#111827;
+
+    margin-bottom:10px;
+}
+
+.auth-subtitle{
+
+    text-align:center;
+
+    color:#64748b;
+
+    margin-bottom:35px;
+
+    line-height:1.6;
+}
+
+.input-group{
+
+    margin-bottom:20px;
+}
+
+.input-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+    color:#334155;
+}
+
+.input-group input{
+
+    width:100%;
+
+    padding:15px;
+
+    border-radius:14px;
+
+    border:1px solid #dbeafe;
+
+    background:#f8fafc;
+
+    outline:none;
+
+    font-size:15px;
+}
+
+.input-group input:focus{
+
+    background:white;
+
+    box-shadow:0 0 0 3px #dbeafe;
+}
+
+.login-btn{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(45deg,#06b6d4,#2563eb);
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.login-btn:hover{
+
+    transform:translateY(-2px);
+
+    opacity:0.95;
+}
+
+.bottom-text{
+
+    text-align:center;
+
+    margin-top:25px;
+
+    color:#64748b;
+}
+
+.bottom-text a{
+
+    color:#2563eb;
+
+    font-weight:bold;
+
+    text-decoration:none;
+}
+
+.errorlist{
+
+    list-style:none;
+
+    color:red;
+
+    margin-bottom:15px;
+}
+
+.secure-text{
+
+    text-align:center;
+
+    margin-top:30px;
+
+    color:#94a3b8;
+
+    font-size:14px;
+}
+
+@media(max-width:500px){
+
+    .auth-card{
+
+        padding:35px 22px;
+
+    }
+
+}
+
+</style>
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="logo">
+            Vacastay
+        </div>
+
+        <h1 class="auth-title">
+            Welcome Back
+        </h1>
+
+        <p class="auth-subtitle">
+            Login to continue your premium luxury resort experience.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <div class="input-group">
+
+                <label>Username</label>
+
+                {{ form.username }}
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                {{ form.password }}
+
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login Now
+            </button>
+
+        </form>
+
+        <div class="bottom-text">
+
+            Don't have an account?
+
+            <a href="{% url 'signup' %}">
+                Register
+            </a>
+
+        </div>
+
+        <div class="secure-text">
+
+            🔒 Secure Login • Premium Access
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

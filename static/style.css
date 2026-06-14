@@ -1,0 +1,529 @@
+/* RESET */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* TOP NAV */
+.top-nav {
+    background: #1976d2;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+}
+
+.top-nav .left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.menu-icon {
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* SEARCH */
+.search-bar input {
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+/* OVERLAY */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    top: 0;
+    left: 0;
+    display: none;
+    z-index: 999;
+}
+
+/* SIDE MENU */
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 320px;
+    height: 100%;
+    background: white;
+    padding: 20px;
+    transition: 0.3s ease;
+    z-index: 1000;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+}
+
+.side-menu.active {
+    right: 0;
+}
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6); /* darker */
+    display: none;
+    z-index: 1000;
+}
+.menu-header {
+    text-align: center;
+}
+
+.user {
+    font-weight: bold;
+}
+
+.close-btn {
+    float: right;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* LINKS */
+.side-menu a {
+    display: block;
+    margin: 10px 0;
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    padding: 15px;
+}
+
+/* CARDS */
+.resort-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.resort-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #eee;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+}
+
+.bottom-nav a {
+    text-decoration: none;
+    color: black;
+}
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f5f5f5;
+}
+
+.detail-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.detail-img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.info {
+    padding: 20px;
+}
+
+.location {
+    color: gray;
+}
+
+.rating {
+    color: orange;
+}
+
+.book-btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #2a5298;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+/* =========================
+   PREMIUM HOME PAGE STYLE
+========================= */
+
+body{
+    background:#f1f5f9;
+    overflow-x:hidden;
+}
+
+/* CONTAINER */
+
+.home-container{
+    width:95%;
+    max-width:1450px;
+    margin:35px auto;
+}
+
+/* TITLE */
+
+.home-title{
+    text-align:center;
+    font-size:42px;
+    font-weight:800;
+    margin-bottom:15px;
+
+    background:linear-gradient(45deg,#06b6d4,#2563eb);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.home-subtitle{
+    text-align:center;
+    color:#64748b;
+    font-size:18px;
+    margin-bottom:45px;
+}
+
+/* RESORT GRID */
+
+.resort-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+/* CARD */
+
+.resort-card{
+    background:white;
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+
+    transition:0.4s ease;
+
+    position:relative;
+}
+
+.resort-card:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:0 18px 45px rgba(0,0,0,0.16);
+}
+
+/* IMAGE */
+
+.resort-card img{
+
+    width:100%;
+    height:260px;
+
+    object-fit:cover;
+
+    transition:0.4s ease;
+}
+
+.resort-card:hover img{
+
+    transform:scale(1.06);
+}
+
+/* BADGE */
+
+.premium-badge{
+
+    position:absolute;
+
+    top:18px;
+    right:18px;
+
+    background:linear-gradient(45deg,#ff9800,#ff5722);
+
+    color:white;
+
+    padding:8px 16px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    z-index:5;
+
+    box-shadow:0 5px 15px rgba(255,87,34,0.3);
+}
+
+/* CONTENT */
+
+.card-content{
+    padding:25px;
+}
+
+.card-content h3{
+
+    font-size:26px;
+
+    color:#111827;
+
+    margin-bottom:12px;
+}
+
+.location{
+
+    color:#64748b;
+
+    font-size:16px;
+
+    margin-bottom:10px;
+}
+
+.rating{
+
+    color:#f59e0b;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    margin-bottom:18px;
+}
+
+/* PRICE */
+
+.price-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.price{
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    color:#111827;
+}
+
+.per-night{
+
+    color:#64748b;
+
+    font-size:14px;
+}
+
+/* BUTTON */
+
+.view-btn{
+
+    display:inline-block;
+
+    margin-top:20px;
+
+    width:100%;
+
+    text-align:center;
+
+    padding:15px;
+
+    border-radius:16px;
+
+    background:linear-gradient(45deg,#06b6d4,#2563eb);
+
+    color:white;
+
+    font-weight:bold;
+
+    transition:0.3s;
+}
+
+.view-btn:hover{
+
+    opacity:0.95;
+
+    transform:translateY(-2px);
+}
+
+/* REVIEW SECTION */
+
+.review-home-section{
+
+    margin-top:90px;
+}
+
+.review-heading{
+
+    text-align:center;
+
+    font-size:38px;
+
+    color:#111827;
+
+    margin-bottom:45px;
+}
+
+/* REVIEW GRID */
+
+.review-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+    gap:30px;
+}
+
+/* REVIEW CARD */
+
+.review-box{
+
+    background:white;
+
+    padding:28px;
+
+    border-radius:25px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+}
+
+.review-box:hover{
+
+    transform:translateY(-8px);
+}
+
+/* REVIEW TOP */
+
+.review-top{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    margin-bottom:20px;
+}
+
+/* PROFILE */
+
+.profile-circle{
+
+    width:65px;
+    height:65px;
+
+    border-radius:50%;
+
+    background:linear-gradient(45deg,#06b6d4,#2563eb);
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:24px;
+
+    font-weight:bold;
+}
+
+/* REVIEW TEXT */
+
+.review-text{
+
+    line-height:1.9;
+
+    color:#475569;
+
+    margin-bottom:18px;
+}
+
+/* REVIEW RESORT */
+
+.review-box small{
+
+    color:#2563eb;
+
+    font-weight:bold;
+}
+
+/* EMPTY */
+
+.empty-text{
+
+    text-align:center;
+
+    color:#64748b;
+
+    margin-top:50px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .home-title{
+        font-size:32px;
+    }
+
+    .home-subtitle{
+        font-size:16px;
+    }
+
+    .resort-card img{
+        height:220px;
+    }
+
+    .card-content h3{
+        font-size:22px;
+    }
+
+    .price{
+        font-size:24px;
+    }
+
+    .review-heading{
+        font-size:30px;
+    }
+
+}

@@ -1,0 +1,116 @@
+/* BACKGROUND */
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: url('./images/resort-bg.jpg') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: opacity 0.5s ease;
+}
+
+/* FADE OUT */
+.fade-out {
+    opacity: 0;
+}
+
+/* DARK OVERLAY */
+.splash {
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(5px);
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* GLASS CARD */
+.glass-box {
+    padding: 40px 60px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    animation: fadeIn 1.5s ease;
+}
+
+/* LOGO */
+.logo {
+    width: 100px;
+    margin-bottom: 15px;
+    animation: logoZoom 1.5s ease;
+}
+
+/* TITLE LETTER ANIMATION */
+.title span {
+    font-size: 42px;
+    color: #fff;
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: letterAnim 0.5s forwards;
+}
+
+/* DELAY EACH LETTER */
+.title span:nth-child(1) { animation-delay: 0.2s; }
+.title span:nth-child(2) { animation-delay: 0.4s; }
+.title span:nth-child(3) { animation-delay: 0.6s; }
+.title span:nth-child(4) { animation-delay: 0.8s; }
+.title span:nth-child(5) { animation-delay: 1s; }
+.title span:nth-child(6) { animation-delay: 1.2s; }
+.title span:nth-child(7) { animation-delay: 1.4s; }
+.title span:nth-child(8) { animation-delay: 1.6s; }
+
+/* TAGLINE */
+.tagline {
+    color: #ddd;
+    margin-top: 10px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    animation-delay: 1.8s;
+}
+
+/* LOADER */
+.loader {
+    margin-top: 20px;
+    width: 200px;
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #00ffd5;
+    animation: load 3s linear forwards;
+}
+
+/* ANIMATIONS */
+@keyframes logoZoom {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes letterAnim {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes load {
+    to { width: 100%; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

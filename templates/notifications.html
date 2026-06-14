@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:#f1f5f9;
+}
+
+.notification-page{
+    width:95%;
+    max-width:1000px;
+    margin:40px auto;
+}
+
+.notification-header{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.notification-header h1{
+    font-size:42px;
+    color:#0f172a;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.notification-header p{
+    color:#64748b;
+    font-size:16px;
+}
+
+.notification-list{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.notification-card{
+    background:white;
+    border-radius:22px;
+    padding:22px;
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+    box-shadow:0 10px 25px rgba(15,23,42,.08);
+    transition:.3s;
+}
+
+.notification-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 35px rgba(15,23,42,.12);
+}
+
+.notification-icon{
+    width:55px;
+    height:55px;
+    border-radius:16px;
+    background:linear-gradient(135deg,#06b6d4,#2563eb);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:24px;
+    flex-shrink:0;
+}
+
+.notification-content{
+    flex:1;
+}
+
+.notification-message{
+    color:#0f172a;
+    font-size:16px;
+    line-height:1.7;
+    margin-bottom:8px;
+}
+
+.notification-time{
+    color:#94a3b8;
+    font-size:13px;
+}
+
+.empty-box{
+    background:white;
+    padding:80px 30px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(15,23,42,.08);
+}
+
+.empty-icon{
+    font-size:90px;
+    margin-bottom:20px;
+}
+
+.empty-box h2{
+    color:#0f172a;
+    font-size:34px;
+    margin-bottom:12px;
+}
+
+.empty-box p{
+    color:#64748b;
+    font-size:16px;
+}
+
+@media(max-width:700px){
+
+    .notification-header h1{
+        font-size:34px;
+    }
+
+    .notification-card{
+        padding:18px;
+    }
+
+}
+
+</style>
+
+<div class="notification-page">
+
+```
+<div class="notification-header">
+    <h1>Notifications</h1>
+    <p>Stay updated with bookings, offers and resort updates.</p>
+</div>
+
+{% if notes %}
+
+    <div class="notification-list">
+
+        {% for note in notes %}
+
+            <div class="notification-card">
+
+                <div class="notification-icon">
+                    🔔
+                </div>
+
+                <div class="notification-content">
+
+                    <div class="notification-message">
+                        {{ note.message }}
+                    </div>
+
+                    {% if note.created_at %}
+                    <div class="notification-time">
+                        {{ note.created_at|timesince }} ago
+                    </div>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <div class="empty-box">
+
+        <div class="empty-icon">
+            🔕
+        </div>
+
+        <h2>No Notifications Yet</h2>
+
+        <p>
+            When you make bookings or receive updates,
+            your notifications will appear here.
+        </p>
+
+    </div>
+
+{% endif %}
+```
+
+</div>
+
+{% endblock %}

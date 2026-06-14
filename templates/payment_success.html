@@ -1,0 +1,244 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:linear-gradient(135deg,#06b6d4,#2563eb);
+    min-height:100vh;
+}
+
+.success-wrapper{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+.success-card{
+    width:100%;
+    max-width:600px;
+    background:white;
+    border-radius:35px;
+    padding:50px 35px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,.15);
+}
+
+.success-icon{
+    width:120px;
+    height:120px;
+    margin:auto;
+    border-radius:50%;
+    background:linear-gradient(45deg,#10b981,#22c55e);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:60px;
+    margin-bottom:25px;
+}
+
+.payment-badge{
+    display:inline-block;
+    background:#dcfce7;
+    color:#166534;
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.success-title{
+    font-size:38px;
+    font-weight:800;
+    color:#111827;
+    margin-bottom:12px;
+}
+
+.success-text{
+    color:#64748b;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.order-box{
+    background:#f8fafc;
+    border-radius:20px;
+    padding:25px;
+    text-align:left;
+    margin-bottom:30px;
+}
+
+.order-box h3{
+    margin-bottom:20px;
+    color:#111827;
+}
+
+.order-item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+    color:#475569;
+}
+
+.total{
+    border-top:1px solid #e2e8f0;
+    padding-top:18px;
+    margin-top:18px;
+    font-size:22px;
+    font-weight:800;
+    color:#111827;
+}
+
+.btn-group{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.home-btn,
+.booking-btn{
+    padding:15px 25px;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:700;
+}
+
+.home-btn{
+    background:linear-gradient(45deg,#06b6d4,#2563eb);
+    color:white;
+}
+
+.booking-btn{
+    background:#111827;
+    color:white;
+}
+
+.secure-text{
+    margin-top:25px;
+    color:#94a3b8;
+}
+
+@media(max-width:600px){
+
+    .success-title{
+        font-size:30px;
+    }
+
+    .btn-group{
+        flex-direction:column;
+    }
+
+    .home-btn,
+    .booking-btn{
+        width:100%;
+    }
+}
+
+</style>
+
+<div class="success-wrapper">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <div class="payment-badge">
+            Payment Successful
+        </div>
+
+        <h1 class="success-title">
+            Booking Confirmed
+        </h1>
+
+        <p class="success-text">
+            Your resort booking has been completed successfully.
+            Thank you for choosing Vacastay.
+        </p>
+
+        {% if booking %}
+
+        <div class="order-box">
+
+            <h3>Booking Details</h3>
+
+            <div class="order-item">
+                <span>Resort</span>
+                <span>{{ booking.resort.name }}</span>
+            </div>
+
+            <div class="order-item">
+                <span>Location</span>
+                <span>{{ booking.resort.location }}</span>
+            </div>
+
+            <div class="order-item">
+                <span>Guests</span>
+                <span>{{ booking.guests }}</span>
+            </div>
+
+            <div class="order-item">
+                <span>Check In</span>
+                <span>{{ booking.check_in|date:"d M Y" }}</span>
+            </div>
+
+            <div class="order-item">
+                <span>Check Out</span>
+                <span>{{ booking.check_out|date:"d M Y" }}</span>
+            </div>
+
+            <div class="order-item">
+                <span>Payment Method</span>
+                <span>{{ booking.payment_method }}</span>
+            </div>
+
+            <div class="order-item total">
+                <span>Total Paid</span>
+                <span>₹{{ booking.total_price }}</span>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="order-box">
+
+            <h3>No Booking Found</h3>
+
+            <p style="text-align:center;color:#64748b;">
+                Booking details are unavailable.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+        <div class="btn-group">
+
+            <a href="{% url 'home' %}" class="home-btn">
+                Back To Home
+            </a>
+
+            <a href="{% url 'notifications' %}" class="booking-btn">
+                View Notifications
+            </a>
+
+        </div>
+
+        <p class="secure-text">
+            🔒 Secure Payment • Premium Experience • 24/7 Support
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

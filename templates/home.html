@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+    body{
+        background: #f4f7fb;
+    }
+
+    .home-container{
+        width: 95%;
+        max-width: 1400px;
+        margin: 30px auto;
+    }
+
+    .home-title{
+        text-align: center;
+        font-size: 38px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 35px;
+        letter-spacing: 1px;
+    }
+
+    .resort-list{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+
+    .resort-card{
+        background: white;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        transition: 0.35s ease;
+        position: relative;
+    }
+
+    .resort-card:hover{
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .resort-card a{
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .resort-card img{
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        transition: 0.4s ease;
+    }
+
+    .resort-card:hover img{
+        transform: scale(1.05);
+    }
+
+    .card-content{
+        padding: 20px;
+    }
+
+    .card-content h3{
+        font-size: 24px;
+        color: #0f172a;
+        margin-bottom: 10px;
+    }
+
+    .location{
+        color: #64748b;
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .rating{
+        color: #f59e0b;
+        font-size: 17px;
+        font-weight: 600;
+        margin-bottom: 14px;
+    }
+
+    .price{
+        display: inline-block;
+        background: #0f172a;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .premium-badge{
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: linear-gradient(45deg,#ffb703,#fb8500);
+        color: white;
+        padding: 7px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: bold;
+        z-index: 2;
+    }
+
+    @media(max-width:768px){
+
+        .home-title{
+            font-size: 30px;
+        }
+
+        .resort-list{
+            gap: 20px;
+        }
+
+        .resort-card img{
+            height: 210px;
+        }
+
+    }
+
+</style>
+
+<div class="home-container">
+
+    <h2 class="home-title">Luxury Resort Collection</h2>
+
+    <div class="resort-list">
+
+        {% for resort in resorts %}
+        
+        <div class="resort-card">
+
+            <div class="premium-badge">
+                Premium
+            </div>
+
+            <a href="{% url 'resort_detail' resort.id %}">
+                
+                <!-- IMAGE -->
+                <img src="{{ resort.image.url }}" alt="{{ resort.name }}">
+
+                <!-- DETAILS -->
+                <div class="card-content">
+
+                    <h3>{{ resort.name }}</h3>
+
+                    <p class="location">
+                        📍 {{ resort.location }}
+                    </p>
+
+                    <p class="rating">
+                        ⭐ {{ resort.avg_rating }} / 5
+                    </p>
+
+                    {% if resort.price %}
+                        <p class="price">
+                            ₹{{ resort.price }} / night
+                        </p>
+                    {% endif %}
+
+                </div>
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

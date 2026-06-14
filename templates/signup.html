@@ -1,0 +1,329 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+
+body{
+    background:#f1f5f9;
+}
+
+.signup-page{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+}
+
+.signup-container{
+    width:100%;
+    max-width:1100px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:white;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.12);
+}
+
+/* ================= LEFT ================= */
+
+.signup-left{
+    background:
+    linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');
+
+    background-size:cover;
+    background-position:center;
+
+    padding:60px;
+    color:white;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.signup-left h1{
+    font-size:50px;
+    font-weight:800;
+    margin-bottom:18px;
+}
+
+.signup-left p{
+    line-height:1.9;
+    font-size:16px;
+    margin-bottom:30px;
+}
+
+.feature{
+    margin-bottom:16px;
+    font-size:16px;
+    font-weight:500;
+}
+
+/* ================= RIGHT ================= */
+
+.signup-right{
+    padding:55px 45px;
+}
+
+.signup-title{
+    font-size:38px;
+    font-weight:800;
+    color:#111827;
+    margin-bottom:10px;
+}
+
+.signup-subtitle{
+    color:#64748b;
+    margin-bottom:35px;
+    line-height:1.7;
+}
+
+/* ================= FORM ================= */
+
+.signup-form .form-group{
+    margin-bottom:22px;
+}
+
+.signup-form label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#111827;
+}
+
+.signup-form input{
+    width:100%;
+    padding:15px;
+    border-radius:14px;
+    border:1px solid #dbeafe;
+    background:#f8fafc;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+
+.signup-form input:focus{
+    border-color:#2563eb;
+    background:white;
+    box-shadow:0 0 0 4px #dbeafe;
+}
+
+/* ERROR */
+
+.error-box{
+    margin-top:8px;
+    background:#fef2f2;
+    color:#dc2626;
+    padding:10px 14px;
+    border-radius:10px;
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* BUTTON */
+
+.signup-btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:16px;
+
+    background:linear-gradient(45deg,#06b6d4,#2563eb);
+
+    color:white;
+    font-size:17px;
+    font-weight:700;
+
+    cursor:pointer;
+    transition:0.3s;
+
+    margin-top:10px;
+}
+
+.signup-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* LOGIN */
+
+.login-link{
+    margin-top:25px;
+    text-align:center;
+    color:#64748b;
+}
+
+.login-link a{
+    color:#2563eb;
+    font-weight:700;
+    text-decoration:none;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+    .signup-container{
+        grid-template-columns:1fr;
+    }
+
+    .signup-left{
+        padding:40px 30px;
+    }
+
+    .signup-left h1{
+        font-size:38px;
+    }
+
+    .signup-right{
+        padding:40px 25px;
+    }
+
+    .signup-title{
+        font-size:30px;
+    }
+
+}
+
+</style>
+
+<div class="signup-page">
+
+    <div class="signup-container">
+
+        <!-- LEFT -->
+
+        <div class="signup-left">
+
+            <h1>
+                Welcome To Vacastay
+            </h1>
+
+            <p>
+                Explore luxury resorts, premium stays,
+                beautiful destinations and secure online booking.
+            </p>
+
+            <div class="feature">
+                🏝 Premium Luxury Resorts
+            </div>
+
+            <div class="feature">
+                ⭐ Trusted Guest Reviews
+            </div>
+
+            <div class="feature">
+                💳 Secure Payment System
+            </div>
+
+            <div class="feature">
+                📞 24×7 Customer Support
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="signup-right">
+
+            <h2 class="signup-title">
+                Create Account
+            </h2>
+
+            <p class="signup-subtitle">
+                Join Vacastay and book your dream vacation.
+            </p>
+
+            <form method="POST"
+                  class="signup-form">
+
+                {% csrf_token %}
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Username
+                    </label>
+
+                    {{ form.username }}
+
+                    {% if form.username.errors %}
+
+                        <div class="error-box">
+                            {{ form.username.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    {{ form.password1 }}
+
+                    {% if form.password1.errors %}
+
+                        <div class="error-box">
+                            {{ form.password1.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+
+                    <label>
+                        Confirm Password
+                    </label>
+
+                    {{ form.password2 }}
+
+                    {% if form.password2.errors %}
+
+                        <div class="error-box">
+                            {{ form.password2.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <button type="submit"
+                        class="signup-btn">
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+            <div class="login-link">
+
+                Already have an account?
+
+                <a href="{% url 'login' %}">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

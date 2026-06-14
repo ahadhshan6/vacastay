@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WELCOME | VACASTAY</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'splash.css' %}">
+</head>
+<body>
+
+<div class="splash">
+
+    <!-- GLASS CARD -->
+    <div class="glass-box">
+
+        <!-- LOGO -->
+        <img src="{% static 'resort_logo.png' %}" class="logo">
+
+        <!-- NAME -->
+        <h1 class="title">
+            <span>V</span><span>A</span><span>C</span><span>A</span>
+            <span>S</span><span>T</span><span>A</span><span>Y</span>
+        </h1>
+
+        <!-- TAGLINE -->
+        <p class="tagline">Luxury • Comfort • Escape</p>
+
+        <!-- LOADING BAR -->
+        <div class="loader">
+            <div class="progress"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    // Fade out + redirect
+    setTimeout(() => {
+        document.body.classList.add("fade-out");
+    }, 3000);
+
+    setTimeout(() => {
+        window.location.href = "{% url 'home' %}";
+    }, 3500);
+</script>
+
+</body>
+</html>

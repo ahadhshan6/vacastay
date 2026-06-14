@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Vacastay
+    </title>
+
+    {% load static %}
+
+    <link rel="stylesheet"
+          href="{% static 'style.css' %}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+            background:#f1f5f9;
+            overflow-x:hidden;
+        }
+
+        a{
+            text-decoration:none;
+        }
+
+        /* =========================
+           TOP NAVBAR
+        ========================= */
+
+        .top-nav{
+
+            position:sticky;
+            top:0;
+            z-index:1000;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            padding:16px 32px;
+
+            background:rgba(255,255,255,0.9);
+
+            backdrop-filter:blur(12px);
+
+            box-shadow:0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .left{
+
+            display:flex;
+            align-items:center;
+            gap:18px;
+        }
+
+        .menu-icon{
+
+            font-size:30px;
+            cursor:pointer;
+            color:#111827;
+
+            transition:0.3s;
+        }
+
+        .menu-icon:hover{
+
+            transform:scale(1.1);
+        }
+
+        .logo{
+
+            font-size:32px;
+            font-weight:800;
+
+            background:linear-gradient(45deg,#06b6d4,#2563eb);
+
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        /* =========================
+           SEARCH BAR
+        ========================= */
+
+        .search-bar{
+
+            flex:1;
+
+            display:flex;
+            justify-content:center;
+
+            margin:0 30px;
+        }
+
+        .search-bar form{
+
+            width:100%;
+            max-width:550px;
+
+            position:relative;
+        }
+
+        .search-bar input{
+
+            width:100%;
+
+            padding:16px 25px;
+
+            border:none;
+
+            border-radius:50px;
+
+            background:#eef2ff;
+
+            font-size:15px;
+
+            outline:none;
+
+            transition:0.3s;
+        }
+
+        .search-bar input:focus{
+
+            background:white;
+
+            box-shadow:0 0 0 4px #dbeafe;
+        }
+
+        /* =========================
+           RIGHT SECTION
+        ========================= */
+
+        .right{
+
+            display:flex;
+            align-items:center;
+            gap:15px;
+        }
+
+        .right span{
+
+            color:#111827;
+
+            font-weight:600;
+        }
+
+        .login-btn{
+
+            background:linear-gradient(45deg,#06b6d4,#2563eb);
+
+            color:white !important;
+
+            padding:12px 22px;
+
+            border-radius:40px;
+
+            font-weight:600;
+
+            transition:0.3s;
+        }
+
+        .login-btn:hover{
+
+            transform:translateY(-2px);
+
+            opacity:0.95;
+        }
+
+        /* =========================
+           SIDE MENU
+        ========================= */
+
+        .side-menu{
+
+            position:fixed;
+
+            left:-330px;
+            top:0;
+
+            width:320px;
+            height:100%;
+
+            background:white;
+
+            z-index:2000;
+
+            transition:0.4s ease;
+
+            padding:28px;
+
+            box-shadow:8px 0 30px rgba(0,0,0,0.12);
+
+            overflow-y:auto;
+        }
+
+        .side-menu.active{
+
+            left:0;
+        }
+
+        .menu-header{
+
+            margin-bottom:30px;
+        }
+
+        .close-btn{
+
+            font-size:26px;
+
+            cursor:pointer;
+
+            float:right;
+
+            color:#111827;
+
+            transition:0.3s;
+        }
+
+        .close-btn:hover{
+
+            transform:rotate(90deg);
+        }
+
+        .menu-title{
+
+            font-size:30px;
+
+            font-weight:800;
+
+            background:linear-gradient(45deg,#06b6d4,#2563eb);
+
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .user{
+
+            font-size:19px;
+
+            font-weight:600;
+
+            margin-top:18px;
+
+            color:#111827;
+        }
+
+        .logout{
+
+            display:inline-block;
+
+            margin-top:15px;
+
+            background:#ef4444;
+
+            color:white !important;
+
+            padding:10px 18px;
+
+            border-radius:12px;
+
+            transition:0.3s;
+        }
+
+        .logout:hover{
+
+            transform:translateY(-2px);
+        }
+
+        .side-menu hr{
+
+            margin:25px 0;
+
+            border:none;
+
+            border-top:1px solid #e5e7eb;
+        }
+
+        .side-menu a{
+
+            display:block;
+
+            padding:15px 18px;
+
+            margin-bottom:12px;
+
+            border-radius:16px;
+
+            color:#111827;
+
+            font-weight:600;
+
+            transition:0.3s;
+        }
+
+        .side-menu a:hover{
+
+            background:#eff6ff;
+
+            color:#2563eb;
+
+            transform:translateX(6px);
+        }
+
+        /* =========================
+           CONTACT BOX
+        ========================= */
+
+        .contact-box{
+
+            margin-top:35px;
+
+            background:#f8fafc;
+
+            padding:22px;
+
+            border-radius:20px;
+
+            line-height:2;
+
+            color:#475569;
+        }
+
+        /* =========================
+           OVERLAY
+        ========================= */
+
+        .overlay{
+
+            position:fixed;
+
+            top:0;
+            left:0;
+
+            width:100%;
+            height:100%;
+
+            background:rgba(0,0,0,0.45);
+
+            display:none;
+
+            z-index:1500;
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================= */
+
+        .main-content{
+
+            min-height:100vh;
+
+            padding-bottom:110px;
+        }
+
+        /* =========================
+           MESSAGE ALERTS
+        ========================= */
+
+        .messages{
+
+            width:95%;
+            max-width:1200px;
+
+            margin:20px auto;
+        }
+
+        .alert{
+
+            padding:16px 22px;
+
+            border-radius:16px;
+
+            margin-bottom:15px;
+
+            color:white;
+
+            font-weight:600;
+
+            animation:fadein 0.5s ease;
+        }
+
+        .alert.success{
+
+            background:#10b981;
+        }
+
+        .alert.error{
+
+            background:#ef4444;
+        }
+
+        @keyframes fadein{
+
+            from{
+                opacity:0;
+                transform:translateY(-10px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+
+        }
+
+        /* =========================
+           BOTTOM NAV
+        ========================= */
+
+        .bottom-nav{
+
+            position:fixed;
+
+            bottom:0;
+
+            width:100%;
+
+            background:rgba(255,255,255,0.96);
+
+            backdrop-filter:blur(12px);
+
+            display:flex;
+
+            justify-content:space-around;
+
+            align-items:center;
+
+            padding:15px 10px;
+
+            box-shadow:0 -3px 18px rgba(0,0,0,0.08);
+
+            z-index:1000;
+        }
+
+        .bottom-nav a{
+
+            color:#111827;
+
+            font-size:14px;
+
+            font-weight:600;
+
+            text-align:center;
+
+            transition:0.3s;
+        }
+
+        .bottom-nav a:hover{
+
+            color:#2563eb;
+
+            transform:translateY(-3px);
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media(max-width:768px){
+
+            .top-nav{
+
+                padding:14px 16px;
+            }
+
+            .logo{
+
+                font-size:24px;
+            }
+
+            .search-bar{
+
+                display:none;
+            }
+
+            .right span{
+
+                display:none;
+            }
+
+            .side-menu{
+
+                width:280px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- =========================
+     TOP NAVBAR
+========================= -->
+
+<nav class="top-nav">
+
+    <div class="left">
+
+        <span class="menu-icon"
+              onclick="openMenu()">
+
+            ☰
+
+        </span>
+
+        <span class="logo">
+
+            Vacastay
+
+        </span>
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <div class="search-bar">
+
+        <form method="GET"
+              action="{% url 'home' %}">
+
+            <input type="text"
+                   name="q"
+                   value="{{ request.GET.q }}"
+                   placeholder="Search luxury resorts, hotels, locations...">
+
+        </form>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right">
+
+        {% if user.is_authenticated %}
+
+            <span>
+
+                👋 Hello, {{ user.username }}
+
+            </span>
+
+        {% else %}
+
+            <a href="{% url 'login' %}"
+               class="login-btn">
+
+                Login
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+<!-- =========================
+     OVERLAY
+========================= -->
+
+<div id="overlay"
+     class="overlay"
+     onclick="closeMenu()">
+</div>
+
+<!-- =========================
+     SIDE MENU
+========================= -->
+
+<div id="sideMenu"
+     class="side-menu">
+
+    <div class="menu-header">
+
+        <span class="close-btn"
+              onclick="closeMenu()">
+
+            ✖
+
+        </span>
+
+        <h2 class="menu-title">
+
+            Vacastay
+
+        </h2>
+
+        {% if user.is_authenticated %}
+
+            <p class="user">
+
+                👤 {{ user.username }}
+
+            </p>
+
+            <a href="{% url 'logout' %}"
+               class="logout">
+
+                Logout
+
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">
+
+                🔐 Login
+
+            </a>
+
+            <a href="{% url 'signup' %}">
+
+                📝 Register
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <hr>
+
+    <a href="{% url 'home' %}">
+        🏠 Home
+    </a>
+
+    <a href="{% url 'favourites' %}">
+        ❤️ Favourites
+    </a>
+
+    <a href="{% url 'packages' %}">
+        📦 Packages
+    </a>
+
+    <a href="{% url 'notifications' %}">
+        🔔 Notifications
+    </a>
+
+    <hr>
+
+    <div class="contact-box">
+
+        <p>
+            📞 8848907268
+        </p>
+
+        <p>
+            ✉ care@vacastay.com
+        </p>
+
+        <p>
+            🌍 Kerala Luxury Resorts
+        </p>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     DJANGO MESSAGES
+========================= -->
+
+{% if messages %}
+
+<div class="messages">
+
+    {% for message in messages %}
+
+        <div class="alert {{ message.tags }}">
+
+            {{ message }}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<div class="main-content">
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+<!-- =========================
+     BOTTOM NAV
+========================= -->
+
+<footer class="bottom-nav">
+
+    <a href="{% url 'home' %}">
+        🏠 <br> Home
+    </a>
+
+    <a href="{% url 'favourites' %}">
+        ❤️ <br> Favourites
+    </a>
+
+    <a href="{% url 'packages' %}">
+        📦 <br> Packages
+    </a>
+
+    <a href="{% url 'notifications' %}">
+        🔔 <br> Alerts
+    </a>
+
+</footer>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+function openMenu(){
+
+    document
+        .getElementById("sideMenu")
+        .classList
+        .add("active");
+
+    document
+        .getElementById("overlay")
+        .style
+        .display = "block";
+
+}
+
+function closeMenu(){
+
+    document
+        .getElementById("sideMenu")
+        .classList
+        .remove("active");
+
+    document
+        .getElementById("overlay")
+        .style
+        .display = "none";
+
+}
+
+
+// AUTO CLOSE MESSAGE
+
+setTimeout(function(){
+
+    let alerts = document.querySelectorAll('.alert');
+
+    alerts.forEach(function(alert){
+
+        alert.style.display = 'none';
+
+    });
+
+}, 3000);
+
+</script>
+
+</body>
+</html>

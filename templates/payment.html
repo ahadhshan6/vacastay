@@ -1,0 +1,798 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    background:#f1f5f9;
+    font-family:'Segoe UI',sans-serif;
+    overflow-x:hidden;
+    color:#111827;
+}
+
+/* ================= PAGE ================= */
+
+.payment-page{
+    width:95%;
+    max-width:1450px;
+    margin:40px auto;
+}
+
+.payment-grid{
+    display:grid;
+    grid-template-columns:1fr 0.95fr;
+    gap:32px;
+}
+
+/* ================= CARDS ================= */
+
+.payment-card,
+.summary-card{
+
+    background:white;
+
+    border:1px solid #e2e8f0;
+
+    border-radius:34px;
+
+    padding:35px;
+
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+}
+
+/* ================= TITLE ================= */
+
+.payment-title{
+    font-size:46px;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.payment-sub{
+    color:#64748b;
+    line-height:1.8;
+    margin-bottom:35px;
+}
+
+/* ================= METHODS ================= */
+
+.methods{
+    display:grid;
+    gap:18px;
+}
+
+.method{
+    position:relative;
+}
+
+.method input{
+    display:none;
+}
+
+.method label{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:24px;
+
+    border-radius:24px;
+
+    background:#f8fafc;
+
+    border:2px solid transparent;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.method label:hover{
+
+    transform:translateY(-4px);
+
+    background:#eff6ff;
+}
+
+.method input:checked + label{
+
+    border-color:#2563eb;
+
+    background:#dbeafe;
+}
+
+.method-left{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.method-icon{
+
+    width:64px;
+    height:64px;
+
+    border-radius:20px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:30px;
+
+    background:#e0f2fe;
+}
+
+.method-name{
+    font-size:22px;
+    font-weight:800;
+}
+
+.method-desc{
+    color:#64748b;
+    margin-top:5px;
+    font-size:14px;
+}
+
+/* ================= PAYMENT DETAILS ================= */
+
+.payment-details{
+
+    display:none;
+
+    margin-top:24px;
+
+    background:#f8fafc;
+
+    border-radius:24px;
+
+    padding:28px;
+
+    animation:fade 0.3s ease;
+
+    border:1px solid #e2e8f0;
+}
+
+.payment-details.active{
+    display:block;
+}
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.detail-title{
+    font-size:24px;
+    margin-bottom:22px;
+    font-weight:800;
+}
+
+/* ================= OPTIONS ================= */
+
+.pay-option{
+
+    background:white;
+
+    border:1px solid #e2e8f0;
+
+    border-radius:20px;
+
+    padding:18px;
+
+    margin-bottom:16px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.pay-left{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.pay-logo{
+
+    width:52px;
+    height:52px;
+
+    border-radius:16px;
+
+    background:#eff6ff;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:24px;
+}
+
+.pay-name{
+    font-size:18px;
+    font-weight:700;
+}
+
+.pay-number{
+    color:#64748b;
+    margin-top:4px;
+    font-size:14px;
+}
+
+/* ================= CARD FORM ================= */
+
+.card-form{
+    display:grid;
+    gap:18px;
+}
+
+.card-form input{
+
+    width:100%;
+
+    padding:16px;
+
+    border:1px solid #cbd5e1;
+
+    outline:none;
+
+    border-radius:18px;
+
+    background:white;
+
+    color:#111827;
+
+    font-size:15px;
+}
+
+.card-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+/* ================= BUTTON ================= */
+
+.pay-btn{
+
+    width:100%;
+
+    margin-top:32px;
+
+    padding:20px;
+
+    border:none;
+
+    border-radius:24px;
+
+    background:linear-gradient(45deg,#06b6d4,#2563eb);
+
+    color:white;
+
+    font-size:19px;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:0 10px 25px rgba(37,99,235,0.3);
+}
+
+.pay-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* ================= SUMMARY ================= */
+
+.summary-image{
+    width:100%;
+    height:260px;
+    overflow:hidden;
+    border-radius:28px;
+    margin-bottom:24px;
+}
+
+.summary-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.summary-title{
+    font-size:34px;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.summary-location{
+    color:#64748b;
+    margin-bottom:30px;
+}
+
+.summary-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:18px;
+
+    padding-bottom:14px;
+
+    border-bottom:1px solid #e2e8f0;
+}
+
+.total-box{
+    margin-top:30px;
+    background:linear-gradient(45deg,#06b6d4,#2563eb);
+    border-radius:26px;
+    padding:28px;
+    color:white;
+}
+
+.total-box p{
+    margin-bottom:10px;
+    font-size:17px;
+}
+
+.total-price{
+    font-size:46px;
+    font-weight:900;
+}
+
+/* ================= SECURE BOX ================= */
+
+.secure-box{
+
+    margin-top:28px;
+
+    background:#f8fafc;
+
+    border-radius:22px;
+
+    padding:22px;
+
+    border:1px solid #e2e8f0;
+}
+
+.secure-box h4{
+    margin-bottom:10px;
+}
+
+.secure-box p{
+
+    color:#64748b;
+
+    line-height:1.8;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:980px){
+
+    .payment-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:650px){
+
+    .payment-title{
+        font-size:34px;
+    }
+
+    .payment-card,
+    .summary-card{
+        padding:24px;
+    }
+
+    .card-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+<div class="payment-page">
+
+    <div class="payment-grid">
+
+        <!-- LEFT -->
+
+        <div class="payment-card">
+
+            <h1 class="payment-title">
+                Secure Payment
+            </h1>
+
+            <p class="payment-sub">
+                Complete your premium luxury booking securely.
+            </p>
+
+           <form method="POST">
+    {% csrf_token %}
+
+                <!-- METHODS -->
+
+                <div class="methods">
+
+                    <!-- UPI -->
+
+                    <div class="method">
+
+                        <input type="radio"
+                               name="payment_method"
+                               value="UPI"
+                               id="upi"
+                               onclick="showPayment('upiBox')"
+                               required>
+
+                        <label for="upi">
+
+                            <div class="method-left">
+
+                                <div class="method-icon">
+                                    📱
+                                </div>
+
+                                <div>
+
+                                    <div class="method-name">
+                                        UPI Payment
+                                    </div>
+
+                                    <div class="method-desc">
+                                        Google Pay, PhonePe, Paytm
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                    <!-- CARD -->
+
+                    <div class="method">
+
+                        <input type="radio"
+                               name="payment_method"
+                               value="Card"
+                               id="card"
+                               onclick="showPayment('cardBox')">
+
+                        <label for="card">
+
+                            <div class="method-left">
+
+                                <div class="method-icon">
+                                    💳
+                                </div>
+
+                                <div>
+
+                                    <div class="method-name">
+                                        Credit / Debit Card
+                                    </div>
+
+                                    <div class="method-desc">
+                                        Visa, Mastercard, RuPay
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                    <!-- BANK -->
+
+                    <div class="method">
+
+                        <input type="radio"
+                               name="payment_method"
+                               value="Bank"
+                               id="bank"
+                               onclick="showPayment('bankBox')">
+
+                        <label for="bank">
+
+                            <div class="method-left">
+
+                                <div class="method-icon">
+                                    🏦
+                                </div>
+
+                                <div>
+
+                                    <div class="method-name">
+                                        Net Banking
+                                    </div>
+
+                                    <div class="method-desc">
+                                        SBI, HDFC, ICICI
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <!-- UPI -->
+
+                <div class="payment-details"
+                     id="upiBox">
+
+                    <h3 class="detail-title">
+                        Select UPI App
+                    </h3>
+
+                    <div class="pay-option">
+
+                        <div class="pay-left">
+
+                            <div class="pay-logo">
+                                🟢
+                            </div>
+
+                            <div>
+
+                                <div class="pay-name">
+                                    Google Pay
+                                </div>
+
+                                <div class="pay-number">
+                                    gpay-demo@okaxis
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="pay-option">
+
+                        <div class="pay-left">
+
+                            <div class="pay-logo">
+                                🔵
+                            </div>
+
+                            <div>
+
+                                <div class="pay-name">
+                                    PhonePe
+                                </div>
+
+                                <div class="pay-number">
+                                    phonepe-demo@ybl
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+
+                <div class="payment-details"
+                     id="cardBox">
+
+                    <h3 class="detail-title">
+                        Enter Card Details
+                    </h3>
+
+                    <div class="card-form">
+
+                        <input type="text"
+                               placeholder="Card Holder Name">
+
+                        <input type="text"
+                               placeholder="4111 1111 1111 1111">
+
+                        <div class="card-grid">
+
+                            <input type="text"
+                                   placeholder="MM/YY">
+
+                            <input type="text"
+                                   placeholder="CVV">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- BANK -->
+
+                <div class="payment-details"
+                     id="bankBox">
+
+                    <h3 class="detail-title">
+                        Choose Your Bank
+                    </h3>
+
+                    <div class="pay-option">
+
+                        <div class="pay-left">
+
+                            <div class="pay-logo">
+                                🏦
+                            </div>
+
+                            <div>
+
+                                <div class="pay-name">
+                                    SBI Bank
+                                </div>
+
+                                <div class="pay-number">
+                                    Demo Banking
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="pay-option">
+
+                        <div class="pay-left">
+
+                            <div class="pay-logo">
+                                🏛
+                            </div>
+
+                            <div>
+
+                                <div class="pay-name">
+                                    HDFC Bank
+                                </div>
+
+                                <div class="pay-number">
+                                    Demo Banking
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- BUTTON -->
+                <button type="submit" class="pay-btn">
+                    Confirm Payment • ₹{{ total_price }}
+                </button>
+                
+
+            </form>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="summary-card">
+
+            <div class="summary-image">
+
+                <img src="{{ resort.image.url }}">
+
+            </div>
+
+            <h2 class="summary-title">
+                {{ resort.name }}
+            </h2>
+
+            <p class="summary-location">
+                📍 {{ resort.location }}
+            </p>
+
+            <div class="summary-item">
+                <span>Guest</span>
+                <strong>{{ booking_data.full_name }}</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Guests</span>
+                <strong>{{ booking_data.guests }}</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Check In</span>
+                <strong>{{ booking_data.check_in }}</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Check Out</span>
+                <strong>{{ booking_data.check_out }}</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Total Nights</span>
+                <strong>{{ total_days }}</strong>
+            </div>
+
+            <div class="total-box">
+
+                <p>Total Amount</p>
+
+                <div class="total-price">
+                    ₹{{ total_price }}
+                </div>
+
+            </div>
+
+            <div class="secure-box">
+
+                <h4>
+                    🔒 100% Secure Booking
+                </h4>
+
+                <p>
+                    Protected payment gateway with instant confirmation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function showPayment(id){
+
+    const boxes = document.querySelectorAll(
+        '.payment-details'
+    );
+
+    boxes.forEach((box)=>{
+        box.classList.remove('active');
+    });
+
+    document.getElementById(id)
+    .classList.add('active');
+
+}
+
+</script>
+
+{% endblock %}
